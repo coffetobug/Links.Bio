@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meus links</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--preto:#0f0f0f;--carvao:#0c0c0c;--cinza:#7c7c7c;--branco:#ececea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 50% 20%,var(--carvao),var(--preto) 70%) fixed;color:var(--branco);font-family:Karla,sans-serif;min-height:100vh;text-align:center;overflow-x:hidden}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:32px 20px 200px;position:relative;z-index:1}
+[hidden]{display:none!important}
+h1,blockquote{font-family:'Cormorant Garamond',serif}
+blockquote{font-style:italic;font-size:clamp(1.8rem,6vw,3rem);max-width:18ch;line-height:1.25}
+h1{font-weight:600;font-size:2.2rem}
+small{color:var(--cinza);font-size:1rem}
+button,.link{font:600 1rem Karla,sans-serif;color:var(--branco);background:transparent;border:1px solid var(--cinza);border-radius:40px;cursor:pointer;text-decoration:none;transition:background .25s,color .25s}
+button{padding:14px 36px}
+button:hover,.link:hover{background:var(--branco);color:var(--preto)}
+:focus-visible{outline:2px solid var(--branco);outline-offset:3px}
+.foto{width:130px;height:130px;border-radius:50%;border:2px solid var(--cinza);background:var(--carvao);object-fit:cover}
+nav{display:flex;flex-direction:column;gap:14px;width:min(100%,360px)}
+.link{padding:15px}
+.voltar{border:0;color:var(--cinza);padding:8px}
+.player{position:fixed;z-index:3;bottom:10px;left:50%;transform:translateX(-50%);width:min(94%,380px)}
+.player iframe{width:100%;height:152px;border:0;border-radius:12px}
+.borboleta{position:fixed;left:0;top:0;pointer-events:none;z-index:2;will-change:transform}
+.corpo3d{position:relative;aspect-ratio:1;perspective:300px;transform:rotateX(25deg);transform-style:preserve-3d;filter:drop-shadow(0 6px 5px #000)}
+.borboleta svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.asa{transform-origin:50% 50%;animation:bater var(--t) ease-in-out infinite alternate}
+.dir{animation-name:baterDir}
+@keyframes bater{from{transform:rotateY(-5deg)}to{transform:rotateY(72deg)}}
+@keyframes baterDir{from{transform:rotateY(5deg)}to{transform:rotateY(-72deg)}}
+@media (prefers-reduced-motion:reduce){.asa{animation:none}}
+
+</style>
+</head>
+<body>
+ 
+<section id="capa">
+  <!-- TROQUE pela sua frase favorita da Lana -->
+  <blockquote>“We were Born to die” </blockquote>
+  <small>Lana Del Rey</small>
+  <button id="entrar">Ver meus links</button>
+</section>
+ 
+<section id="links" hidden>
+  <img class="foto" src="assets/foto1.jpeg" alt="Minha foto"> <!-- *-*-*-*-*-*-*- FOTO | NOME -*-*-*-*-*-*-*-->
+  <h1>Yalla Thayana</h1>
+  
+  <!-- *-*-*-*-*-*-*- LINKS DAS REDES SOCIAIS -*-*-*-*-*-*-*-->
+  <nav>
+    <a class="link" target="_blank" rel="noopener" href="https://www.instagram.com/yallathayana?fqnt=MXgxNXE4eDRrNzdjMA%3D%3D&utm_source=qr">Instagram</a>
+    <a class="link" target="_blank" rel="noopener" href="https://www.instagram.com/channel/AbYu_tHP-7Nj1VFF/">Canal do Instagram</a>
+    <a class="link" target="_blank" rel="noopener" href="https://open.spotify.com/user/31y64yytk6pbxvqrisabc2cpxbmi?si=484844a67e454cba">Spotify</a>
+    <a class="link" target="_blank" rel="noopener" href="https://discord.com/users/1401335192353902592">Discord</a>
+    <a class="link" target="_blank" rel="noopener" href="https://github.com/coffetobug">GitHub</a>
+  </nav>
+  <button class="voltar" id="voltar">Voltar para a capa</button>
+</section>
+ 
+<!-- *-*-*-*-*-*-*- PLAYLIST DA LANA DEL REY -*-*-*-*-*-*-*-->
+<div class="player">
+  <iframe title="Músicas da Lana Del Rey" allow="autoplay; encrypted-media" src="https://open.spotify.com/embed/artist/00FQb4jTyendYWaN8pK0wa?theme=0"></iframe>
+</div>
+ 
+<script>
+const capa = document.getElementById('capa');
+const links = document.getElementById('links');
+let naCapa = true;
+ 
+function mostrar(capaVisivel){
+  naCapa = capaVisivel;
+  capa.hidden = !capaVisivel;
+  links.hidden = capaVisivel;
+  voando.forEach(b => b.el.hidden = !capaVisivel);
+  scrollTo(0,0);
+}
+document.getElementById('entrar').onclick = () => mostrar(false);
+document.getElementById('voltar').onclick = () => mostrar(true);
+ 
+
+document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<radialGradient id="cor" cx="50" cy="48" r="48" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#222"/>
+<stop offset=".35" stop-color="#777"/>
+<stop offset=".72" stop-color="#d8d8d5"/>
+<stop offset="1" stop-color="#555"/></radialGradient></svg>`);
+const asa = `
+<g fill="url(#cor)" stroke="#111" stroke-width="2.5" stroke-linejoin="round">
+ <path d="M49 45C40 25 22 8 6 10C1 11 3 20 7 27C10 40 18 49 30 50C38 51 45 49 49 48Z"/>
+ <path d="M49 49C36 48 18 52 16 64C14 72 19 74 21 79C24 89 35 90 41 80C46 72 49 60 49 52Z"/>
+</g>
+<g fill="none" stroke="#111" stroke-linecap="round">
+ <path stroke-width=".9" d="M49 47C36 34 24 20 8 12M42 39C30 33 18 30 7 26M38 36C34 25 27 17 19 12M45 48C31 45 20 42 12 37M48 51C38 57 27 60 18 65M45 55C39 67 32 75 23 80M48 54C45 66 41 74 37 84M41 58C32 63 24 67 19 73"/>
+ <path stroke-width="4" opacity=".85" d="M6 11C3 17 8 27 9 31C13 43 20 48 29 49M17 65C16 72 20 75 22 80C26 87 35 87 40 79"/>
+</g>
+<g fill="#ececea"><circle cx="6" cy="15" r="1"/><circle cx="8" cy="25" r="1.2"/><circle cx="11" cy="35" r="1.1"/><circle cx="17" cy="44" r="1"/><circle cx="12" cy="11" r=".9"/><circle cx="19" cy="72" r="1"/><circle cx="23" cy="81" r="1.1"/><circle cx="31" cy="85" r="1.1"/><circle cx="38" cy="80" r="1"/></g>`;
+const desenho = `<div class="corpo3d">
+<svg class="asa" viewBox="0 0 100 100">${asa}</svg>
+<svg class="asa dir" viewBox="0 0 100 100"><g transform="matrix(-1 0 0 1 100 0)">${asa}</g></svg>
+<svg viewBox="0 0 100 100">
+ <path d="M49 37C46 28 42 22 37 19M51 37C54 28 58 22 63 19" fill="none" stroke="#bbb" stroke-width=".7"/>
+ <g fill="#bbb"><circle cx="37" cy="19" r="1.3"/><circle cx="63" cy="19" r="1.3"/></g>
+ <g fill="#161616" stroke="#777" stroke-width=".5"><ellipse cx="50" cy="61" rx="2.3" ry="13"/><ellipse cx="50" cy="45" rx="3" ry="6"/><circle cx="50" cy="38" r="2.8"/></g>
+</svg></div>`;
+ 
+const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const voando = Array.from({length:8}, () => {
+  const el = document.createElement('div');
+  el.className = 'borboleta';
+  el.setAttribute('aria-hidden','true');
+  el.innerHTML = desenho;
+  el.style.width = 45 + Math.random()*45 + 'px';
+  el.style.setProperty('--t', .22 + Math.random()*.2 + 's');
+  el.style.opacity = .7 + Math.random()*.3;
+  document.body.appendChild(el);
+  return {el, x:Math.random()*innerWidth, y:Math.random()*innerHeight,
+          a:Math.random()*6.28, v:.5 + Math.random()*.8};
+});
+ 
+function voar(){
+  if(naCapa) voando.forEach(b => {
+    b.a += (Math.random()-.5)*.2;
+    b.x = (b.x + Math.cos(b.a)*b.v + innerWidth + 120) % (innerWidth + 60) - 60;
+    b.y = (b.y + Math.sin(b.a)*b.v + innerHeight + 120) % (innerHeight + 60) - 60;
+    b.el.style.transform = `translate(${b.x}px,${b.y}px) rotate(${b.a*57.3 + 90}deg)`;
+  });
+  if(!parado) requestAnimationFrame(voar);
+}
+voar();
+</script>
+</body>
+</html>
